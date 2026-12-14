@@ -1,0 +1,343 @@
+/* ---- 3D hero polish ---- */
+.hero__stage{perspective:1100px}
+.hero__stage::before{content:"";position:absolute;inset:auto 8% 6% 8%;height:30%;background:radial-gradient(closest-side,rgba(233,207,126,.28),transparent);filter:blur(8px);pointer-events:none}
+.scene{will-change:transform;transform-style:preserve-3d;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.hero{background-image:radial-gradient(60% 55% at 70% 42%,rgba(128,149,108,.28),transparent 70%),radial-gradient(90% 80% at 50% 110%,rgba(0,0,0,.35),transparent 60%)}
+/* ---- Shop by collection (real packaging) ---- */
+/* ---- Shop by collection (real packaging) ---- */
+
+.cx {
+    background: #fff;
+}
+
+.cx__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.4rem;
+    align-items: stretch;
+}
+
+.cx__side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.cx__card {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: 26px 26px 26px 120px;
+    background: var(--bg);
+    color: var(--ink-c);
+    isolation: isolate;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1),
+                box-shadow .5s;
+    box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+
+.cx__card:hover,
+.cx__card:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 50px -30px var(--accent);
+}
+
+.cx__card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        closest-side,
+        var(--accent),
+        transparent
+    );
+    opacity: .32;
+    right: -8%;
+    top: 8%;
+    transition: opacity .5s, transform .6s;
+}
+
+.cx__card:hover::before {
+    opacity: .5;
+    transform: scale(1.12);
+}
+
+/* Featured collection */
+
+.cx__card--main {
+    min-height: 580px;
+    grid-template-rows: 1fr auto;
+    height: auto;
+}
+
+/* Smaller collection cards */
+
+.cx__card--sm {
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    min-height: 180px;
+    border-radius: 26px 26px 26px 70px;
+}
+
+/* Image container */
+
+.cx__media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-width: 0;
+    padding: 10px 20px;
+}
+/* Product image frame */
+
+.cx__frame {
+    position: relative;
+    width: 100%;
+    max-width: 190px;
+    overflow: hidden;
+    aspect-ratio: 2 / 3.35;
+    border-radius: 10px;
+    filter: drop-shadow(
+        0 14px 16px rgba(0,0,0,.18)
+    );
+    transition: transform .6s ease;
+}
+
+/* Featured product image */
+
+.cx__card--main .cx__frame {
+    max-width: 446px;
+}
+
+/* Small product images */
+
+.cx__card--sm .cx__frame {
+    max-width: 134px;
+    aspect-ratio: 0.75;
+}
+
+/* Base image */
+
+.cx__img {
+    position: absolute;
+    display: block;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* Front label of powder products */
+
+.cx__img--left {
+    left: 0;
+}
+
+/* Center label of Rose Water */
+
+.cx__img--center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Right label if required */
+
+.cx__img--right {
+    left: auto;
+    right: 0;
+}
+
+/* Full image when cropping is not required */
+
+.cx__img--full {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Rose Water label proportions */
+
+.cx__frame:has(.cx__img--center) {
+    aspect-ratio: 0.72;
+}
+
+.cx__card--sm .cx__frame:has(.cx__img--center) {
+    max-width: 135px;
+    aspect-ratio: 0.72;
+}
+
+/* Image hover animation */
+
+.cx__card:hover .cx__frame {
+    transform: translateY(-5px) scale(1.04);
+}
+
+/* Temporary fallback artwork */
+
+.cx__art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(
+        0 12px 14px rgba(0,0,0,.20)
+    );
+}
+
+/* Collection content */
+
+.cx__txt {
+    padding: 0.8rem 1.6rem 1.2rem;
+}
+
+.cx__card--sm .cx__txt {
+    padding: 0.8rem 1.4rem 0.8rem 0;
+}
+
+.cx__txt h3 {
+    color: var(--ink-c);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+}
+
+.cx__card--sm h3 {
+    font-size: 1.5rem;
+}
+
+.cx__txt p {
+    font-size: .98rem;
+    margin-top: .3rem;
+    opacity: .85;
+}
+
+.cx__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .9rem;
+    font-weight: 600;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 2px;
+    transition: gap .3s, color .3s;
+}
+
+.cx__card:hover .cx__cta {
+    gap: .9rem;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .cx__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cx__card--main {
+        min-height: 300px;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: none;
+        align-items: center;
+    }
+
+    .cx__card--main .cx__frame {
+        max-width: 150px;
+    }
+
+    .cx__card--main .cx__txt {
+        padding: 1rem 1.4rem 1rem 0;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+
+    .cx__card--main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        border-radius: 26px 26px 26px 80px;
+    }
+
+    .cx__card--main .cx__frame {
+        max-width: 155px;
+    }
+
+    .cx__card--main .cx__txt {
+        padding: 0 1.4rem 1.6rem;
+    }
+
+   
+    .cx__card--sm {
+        min-height: 170px;
+    }
+
+
+    .cx__media {
+        padding: 12px;
+    }
+
+    .cx__card--sm .cx__frame {
+        max-width: 75px;
+    }
+
+    .cx__card--sm .cx__frame:has(.cx__img--center) {
+        max-width: 110px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cx__card,
+    .cx__frame,
+    .cx__card::before {
+        transition: none;
+    }
+
+    .cx__card:hover,
+    .cx__card:hover .cx__frame {
+        transform: none;
+    }
+}
+@media(max-width:900px){.cx__grid{grid-template-columns:1fr}.cx__card--main{min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:none;align-items:center}.cx__card--main .cx__txt{padding:1rem 1.4rem 1rem 0}}
+@media(max-width:560px){.cx__card--main{grid-template-columns:1fr;grid-template-rows:auto auto;border-radius:26px 26px 26px 80px}.cx__card--main .cx__txt{padding:0 1.4rem 1.6rem}.cx__card--sm{grid-template-columns:40% 1fr}}
+
+/* ---- Featured collection card adjustment ---- */
+
+@media (min-width: 901px) {
+
+    .cx__grid {
+        grid-template-columns: 1.15fr 1fr;
+        align-items: stretch;
+    }
+
+    .cx__grid > :first-child {
+        min-height: 0;
+        display: flex;
+    }
+
+    .cx__card--main {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr) auto;
+        border-radius: 26px;
+    }
+
+    .cx__card--main .cx__media {
+        padding: 20px 30px 10px;
+        min-height: 0;
+    }
+
+    .cx__card--main .cx__frame {
+        max-width: 300px;
+    }
+
+    .cx__card--main .cx__txt {
+        padding: 10px 28px 24px;
+    }
+}
