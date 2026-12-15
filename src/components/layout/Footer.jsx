@@ -3,7 +3,7 @@ import { Mail, Instagram, MessageCircle, Phone } from 'lucide-react';
 import Logo from '../common/Logo.jsx';
 import { SITE } from '../../config/site.js';
 
-const CATS = ['Skin Care', 'Hair Care', 'Body Care', 'Herbal Wellness'];
+const CATS = ['Skin Care',];
 
 export default function Footer() {
   const wa = SITE.whatsappNumber ? `https://wa.me/${SITE.whatsappNumber}` : '';
