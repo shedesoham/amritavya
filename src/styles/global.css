@@ -149,6 +149,16 @@ p+p{margin-top:1em}code{background:rgba(18,61,19,.08);padding:.1em .4em;border-r
     transition: height 0.3s ease;
 }
 
+.footer_hdr_logo
+{
+    display: block;
+    height: 119px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    transition: height 0.3s ease;
+}
+
 /* Logo size after scrolling */
 
 .hdr.is-scrolled .hdr__logo {

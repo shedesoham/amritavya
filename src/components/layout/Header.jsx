@@ -8,7 +8,7 @@ import { useCart } from '../../context/CartContext.jsx';
 export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/shop', label: 'Shop' },
-  { to: '/collections', label: 'Collections' },
+ 
   { to: '/our-story', label: 'Our Story' },
   { to: '/contact', label: 'Contact' }
 ];

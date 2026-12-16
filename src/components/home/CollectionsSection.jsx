@@ -73,7 +73,7 @@ export function Collections() {
   return (
     <section className="sec cx">
       <div className="wrap">
-        <Reveal className="sec__head"><h2>Shop by collection</h2><Link className="textlink" to="/collections">View all collections</Link></Reveal>
+        
         <div className="cx__grid">
           <Card item={main} main />
           <div className="cx__side">{rest.map((it, i) => <Card key={it.slug} item={it} delay={0.1 * (i + 1)} />)}</div>

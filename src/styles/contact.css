@@ -1,0 +1,11 @@
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.ct__info h2,.ct__form h2{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.ct__list{margin-top:2rem;gap:1.2rem}
+.ct__list li{padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:18px;transition:border-color .3s,box-shadow .3s}
+.ct__list li:hover{border-color:var(--gold);box-shadow:0 18px 30px -24px rgba(18,61,19,.6)}
+.ct__list .h3{font-size:1.2rem}.ct__list .ico{flex:none}.ct__list a,.ct__list p{overflow-wrap:anywhere}.ct__list .textlink{margin-top:.2rem}
+.ct__form{border-top:3px solid var(--gold)}
+.ct__sub{color:#52665a;margin:.4rem 0 1.3rem}
+.ct__fields{display:grid;gap:1rem}
+.ct__form .btn--wa{margin-top:1.3rem}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}

@@ -1,5 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Mail, Instagram, MessageCircle, Phone } from 'lucide-react';
+import {
+  MessageCircle,
+  Phone,
+  Mail,
+  Instagram,
+  Facebook
+} from 'lucide-react';
 import Logo from '../common/Logo.jsx';
 import { SITE } from '../../config/site.js';
 
@@ -17,9 +23,9 @@ export default function Footer() {
             aria-label="AMRITAVYA home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}logo/amritavya-logo.png`}
+              src={`${import.meta.env.BASE_URL}logo/footerlogo.png`}
               alt="AMRITAVYA"
-              className="hdr__logo"
+              className="footer_hdr_logo"
             />
           </Link>
           <p lang="hi" className="deva ftr__tag">{SITE.tagline}</p>
@@ -35,11 +41,52 @@ export default function Footer() {
         </nav>
         <div>
           <h2 className="ftr__h">Reach us</h2>
-          {wa && <a href={wa} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp</a>}
-          {SITE.contactNumber && <a href={`tel:${SITE.contactNumber}`}><Phone size={16} /> {SITE.contactNumber}</a>}
-          {SITE.email && <a href={`mailto:${SITE.email}`}><Mail size={16} /> {SITE.email}</a>}
-          {SITE.instagramUrl && <a href={SITE.instagramUrl} target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram</a>}
-          {!wa && !SITE.contactNumber && !SITE.email && !SITE.instagramUrl && <Link to="/contact">Contact details</Link>}
+
+          {wa && (
+            <a href={wa} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={16} /> WhatsApp
+            </a>
+          )}
+
+          {SITE.contactNumber && (
+            <a href={`tel:${SITE.contactNumber}`}>
+              <Phone size={16} /> {SITE.contactNumber}
+            </a>
+          )}
+
+          {SITE.email && (
+            <a href={`mailto:${SITE.email}`}>
+              <Mail size={16} /> {SITE.email}
+            </a>
+          )}
+
+          {SITE.instagramUrl && (
+            <a
+              href={SITE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Instagram size={16} /> Instagram
+            </a>
+          )}
+
+          {SITE.facebookUrl && (
+            <a
+              href={SITE.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Facebook size={16} /> Facebook
+            </a>
+          )}
+
+          {!wa &&
+            !SITE.contactNumber &&
+            !SITE.email &&
+            !SITE.instagramUrl &&
+            !SITE.facebookUrl && (
+              <Link to="/contact">Contact details</Link>
+            )}
         </div>
       </div>
       <div className="wrap ftr__bar">
