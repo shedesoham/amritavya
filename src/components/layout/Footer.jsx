@@ -11,7 +11,17 @@ export default function Footer() {
     <footer className="ftr">
       <div className="wrap ftr__grid">
         <div className="ftr__brand">
-          <div className="ftr__plate"><Logo height={54} /></div>
+          <Link
+            to="/"
+            className="hdr__brand"
+            aria-label="AMRITAVYA home"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}logo/amritavya-logo.png`}
+              alt="AMRITAVYA"
+              className="hdr__logo"
+            />
+          </Link>
           <p lang="hi" className="deva ftr__tag">{SITE.tagline}</p>
         </div>
         <nav aria-label="Quick links">

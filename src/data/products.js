@@ -19,7 +19,7 @@ export const PRODUCTS = [
   },
   {
     id: 2, slug: 'neem-leaf-powder', name: 'Neem Leaf Powder', category: 'Herbal Powders', size: '50 g', price: 129 ,priceNote: 'MRP',
-    images: ['images/products/neem-leaf-powder.jpg', 'images/products/neem-leaf-powder-2.jpg'],
+    images: ['images/products/Amritavya Neem Leaf Powder Pouch.jpg', 'images/products/neem-leaf-powder-2.jpg'],
     description: 'AMRITAVYA Neem Leaf Powder – natural herbal care in a 50 g pouch.',
     short: 'Natural herbal care neem leaf powder from AMRITAVYA.',
     highlights: ['100% Natural', 'Natural Glow', 'Skin Care'],
