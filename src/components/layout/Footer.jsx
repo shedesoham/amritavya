@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Quick links">
           <h2 className="ftr__h">Explore</h2>
-          <Link to="/">Home</Link><Link to="/shop">Shop</Link><Link to="/collections">Collections</Link>
+          <Link to="/">Home</Link><Link to="/shop">Shop</Link>
           <Link to="/our-story">Our Story</Link><Link to="/contact">Contact</Link>
         </nav>
         <nav aria-label="Categories">
@@ -91,9 +91,7 @@ export default function Footer() {
       </div>
       <div className="wrap ftr__bar">
         <span>© {new Date().getFullYear()} {SITE.brandName}. All rights reserved.</span>
-        <span className="ftr__pol">
-          <Link to="/policy/shipping">Shipping Policy</Link><Link to="/policy/returns">Return Policy</Link><Link to="/policy/privacy">Privacy Policy</Link>
-        </span>
+       
       </div>
     </footer>
   );

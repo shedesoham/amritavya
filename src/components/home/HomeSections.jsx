@@ -99,7 +99,7 @@ export function BrandStory() {
     <section className="sec story">
       <div className="wrap story__grid">
         <Reveal mask>
-          <div className="story__plate"><Logo height={96} /><p lang="hi" className="deva">{SITE.tagline}</p></div>
+          <div className="story__plate"><p lang="hi" className="deva">{SITE.tagline}</p></div>
         </Reveal>
         <Reveal>
           <h2>A touch of purity, a promise of nature.</h2>
