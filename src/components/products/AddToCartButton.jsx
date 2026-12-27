@@ -4,17 +4,17 @@ import { Check, ShoppingBag } from 'lucide-react';
 import { useCart } from '../../context/CartContext.jsx';
 import { isPurchasable } from '../../utils/format.js';
 
-export default function AddToCartButton({ product, qty = 1, className = '' }) {
+export default function AddToCartButton({ product, variant, qty = 1, className = '' }) {
   const { add } = useCart();
   const [done, setDone] = useState(false);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  if (!isPurchasable(product)) {
-    return <button type="button" className={`btn btn--off ${className}`} disabled>{product.available === false ? 'Currently unavailable' : 'Price to be announced'}</button>;
+  if (!isPurchasable(variant, product)) {
+    return <button type="button" className={`btn btn--off ${className}`} disabled>{product.available === false || variant?.available === false ? 'Currently unavailable' : 'Price to be announced'}</button>;
   }
   const click = () => {
-    if (!add(product, qty)) return;
+    if (!add(product, variant, qty)) return;
     setDone(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setDone(false), 1600);

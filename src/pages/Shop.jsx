@@ -6,14 +6,14 @@ import Seo from '../components/common/Seo.jsx';
 import EmptyState from '../components/common/EmptyState.jsx';
 import ProductCard from '../components/products/ProductCard.jsx';
 import { CATEGORIES, PRODUCTS } from '../data/products.js';
-import { isPurchasable } from '../utils/format.js';
+import { startingPrice, getVariants } from '../data/products.js';
 
 const SORTS = [['default', 'Default'], ['az', 'Name: A to Z'], ['za', 'Name: Z to A'], ['low', 'Price: Low to High'], ['high', 'Price: High to Low']];
-const priced = (p) => (isPurchasable(p) ? p.price : null);
+const priced = (p) => startingPrice(p); // lowest purchasable variant price, or null
 
 export function filterProducts(list, { q, cat, sort }) {
   const term = q.trim().toLowerCase();
-  let out = list.filter((p) => (!cat || p.category === cat) && (!term || [p.name, p.category, p.size, p.short].join(' ').toLowerCase().includes(term)));
+  let out = list.filter((p) => (!cat || p.category === cat) && (!term || [p.name, p.category, p.short, ...getVariants(p).map((x) => x.netWeight)].join(' ').toLowerCase().includes(term)));
   if (sort === 'az') out = [...out].sort((a, b) => a.name.localeCompare(b.name));
   if (sort === 'za') out = [...out].sort((a, b) => b.name.localeCompare(a.name));
   if (sort === 'low' || sort === 'high') {

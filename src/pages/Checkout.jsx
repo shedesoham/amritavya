@@ -33,7 +33,7 @@ export default function Checkout() {
   const refs = useRef({});
   const timer = useRef(null);
   const problem = cartProblem(items);
-  const sig = useMemo(() => items.map((i) => `${i.product.id}:${i.qty}`).join(','), [items]);
+  const sig = useMemo(() => items.map((i) => `${i.key}:${i.qty}`).join(','), [items]);
 
   useEffect(() => { setStatus((s) => (s && s.type === 'opened' ? null : s)); return undefined; }, [sig]); // cart changed → earlier message is stale
   useEffect(() => () => clearTimeout(timer.current), []);

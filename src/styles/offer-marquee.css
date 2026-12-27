@@ -1,0 +1,124 @@
+.om {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #7ba17c;
+  color: #000000;
+  border-bottom: 1px solid rgba(199, 161, 59, .45);
+  font-size: .88rem;
+  font-weight: 500
+}
+
+.om__view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent)
+}
+
+.om__track {
+  display: inline-flex;
+  width: max-content;
+  animation: om-scroll 70s linear infinite;
+  will-change: transform
+}
+
+.om__group {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none
+}
+
+.om__group li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem 2.2rem;
+  flex: none
+}
+
+.om__group svg {
+  color: #ff4726;
+  flex: none
+}
+
+.om:hover .om__track,
+.om:focus-within .om__track,
+.om.is-paused .om__track {
+  animation-play-state: paused
+}
+
+.om__btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: 0 .5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(199, 161, 59, .5);
+  background: transparent;
+  color: var(--gold);
+  display: grid;
+  place-items: center
+}
+
+.om__btn:hover {
+  background: var(--gold);
+  color: var(--forest)
+}
+
+@keyframes om-scroll {
+  to {
+    transform: translateX(-50%)
+  }
+}
+
+@media(max-width:600px) {
+  .om {
+    font-size: .8rem
+  }
+
+  .om__track {
+    animation-duration: 55s
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  /* no motion: show the offers as wrapped static text */
+  .om__track {
+    animation: none;
+    width: auto;
+    display: block
+  }
+
+  .om__view {
+    white-space: normal;
+    -webkit-mask-image: none;
+    mask-image: none
+  }
+
+  .om__group[aria-hidden] {
+    display: none
+  }
+
+  .om__group {
+    flex-direction: column
+  }
+
+  .om__group li:nth-child(n+3) {
+    display: none
+  }
+
+  .om__group li {
+    padding: .4rem 1rem;
+    white-space: normal
+  }
+
+  .om__btn {
+    display: none
+  }
+}

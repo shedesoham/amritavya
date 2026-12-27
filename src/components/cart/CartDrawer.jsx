@@ -35,19 +35,19 @@ export default function CartDrawer() {
             ) : (
               <>
                 <ul className="cart__list">
-                  {items.map(({ product: p, qty, lineTotal }) => (
-                    <li key={p.id} style={{ '--bg': p.theme.bg }}>
-                      <Link to={`/shop/${p.slug}`} onClick={() => setOpen(false)} className="cart__img"><img src={asset(p.images[0])} alt="" width="56" height="70" /></Link>
+                  {items.map(({ key, product: p, variant: v, qty, unitPrice, lineTotal }) => (
+                    <li key={key} style={{ '--bg': p.theme.bg }}>
+                      <Link to={`/shop/${p.slug}?variant=${v.id}`} onClick={() => setOpen(false)} className="cart__img"><img src={asset(p.images[0])} alt="" width="56" height="70" /></Link>
                       <div className="cart__info">
-                        <h3>{p.name}</h3><p>{p.size} · {formatINR(p.price)}</p>
+                        <h3>{p.name}</h3><p>{v.netWeight} · {formatINR(unitPrice)}</p>
                         <div className="qty qty--sm">
-                          <button onClick={() => setQty(p.id, qty - 1)} disabled={qty <= 1} aria-label={`Decrease ${p.name} quantity`}><Minus size={14} /></button>
+                          <button onClick={() => setQty(key, qty - 1)} disabled={qty <= 1} aria-label={`Decrease ${p.name} ${v.netWeight} quantity`}><Minus size={14} /></button>
                           <span aria-live="polite">{qty}</span>
-                          <button onClick={() => setQty(p.id, qty + 1)} disabled={qty >= MAX_QTY} aria-label={`Increase ${p.name} quantity`}><Plus size={14} /></button>
+                          <button onClick={() => setQty(key, qty + 1)} disabled={qty >= MAX_QTY} aria-label={`Increase ${p.name} ${v.netWeight} quantity`}><Plus size={14} /></button>
                         </div>
                       </div>
                       <div className="cart__end"><strong>{formatINR(lineTotal)}</strong>
-                        <button className="icon-btn" onClick={() => remove(p.id)} aria-label={`Remove ${p.name}`}><Trash2 size={18} /></button></div>
+                        <button className="icon-btn" onClick={() => remove(key)} aria-label={`Remove ${p.name} ${v.netWeight}`}><Trash2 size={18} /></button></div>
                     </li>
                   ))}
                 </ul>

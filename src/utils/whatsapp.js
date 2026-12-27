@@ -10,19 +10,19 @@ export const shippingKnown = (c = SITE.shippingCharge) => Number.isFinite(c) && 
 
 export function getTotals(items, shippingCharge = SITE.shippingCharge) {
   const quantity = items.reduce((s, i) => s + i.qty, 0);
-  const subtotal = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+  const subtotal = items.reduce((s, i) => s + i.variant.price * i.qty, 0);
   const known = shippingKnown(shippingCharge);
   return { quantity, subtotal, shippingKnown: known, shipping: known ? shippingCharge : null, total: known ? subtotal + shippingCharge : null };
 }
 
 export const cartProblem = (items) =>
-  !items.length ? 'Your cart is empty.' : items.some((i) => !isPurchasable(i.product)) ? 'Some products in your cart are unavailable or have no price. Please remove them to continue.' : '';
+  !items.length ? 'Your cart is empty.' : items.some((i) => !isPurchasable(i.variant, i.product)) ? 'Some products in your cart are unavailable or have no price. Please remove them to continue.' : '';
 
 export function buildOrderMessage(items, c, shippingCharge = SITE.shippingCharge) {
   const t = getTotals(items, shippingCharge);
   const out = [`🌿 *${SITE.brandName} – New Order Request*`, '', `Hello ${SITE.brandName},`, '', 'I would like to place the following order.', '', LINE, '', '🛍️ *ORDER DETAILS*', ''];
-  items.forEach(({ product: p, qty }, n) => {
-    out.push(`*${n + 1}. ${p.name}*`, `Size: ${p.size}`, `Quantity: ${qty}`, `Unit Price: ${formatINR(p.price)}`, `Subtotal: ${formatINR(p.price * qty)}`, '');
+  items.forEach(({ product: p, variant: v, qty }, n) => {
+    out.push(`*${n + 1}. ${p.name}*`, `Net Weight: ${v.netWeight}`, `Quantity: ${qty}`, `Unit Price: ${formatINR(v.price)}`, `Subtotal: ${formatINR(v.price * qty)}`, '');
   });
   out.push(LINE, '', '💰 *ORDER SUMMARY*', '', `Total Items: ${t.quantity}`, `Order Subtotal: ${formatINR(t.subtotal)}`,
     `Shipping Charges: ${t.shippingKnown ? (t.shipping === 0 ? 'Free' : formatINR(t.shipping)) : 'To be confirmed'}`);

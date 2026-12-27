@@ -1,19 +1,24 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getProductById } from '../data/products.js';
+import { defaultVariant, getProductById, getVariant } from '../data/products.js';
 import { clampQty, isPurchasable } from '../utils/format.js';
 
 const KEY = 'amritavya.cart.v1';
 const CartContext = createContext(null);
+export const lineKey = (productId, variantId) => `${productId}:${variantId}`;
 
-// Stored shape: [{ id, qty }]. Prices always come from the product data file, never from storage.
+// Stored shape: [{ id, variantId, qty }]. Prices always come from the product data file, never from storage.
+// Older carts (no variantId) are mapped to the product's default variant.
 const sanitize = (raw) => {
   if (!Array.isArray(raw)) return [];
   const merged = new Map();
   raw.forEach((r) => {
     const p = getProductById(Number(r?.id));
-    if (p && isPurchasable(p)) merged.set(p.id, clampQty((merged.get(p.id) || 0) + clampQty(r.qty)));
+    const v = p && (r.variantId ? getVariant(p, r.variantId) : defaultVariant(p));
+    if (!p || !v || !isPurchasable(v, p)) return;
+    const k = lineKey(p.id, v.id);
+    merged.set(k, { id: p.id, variantId: v.id, qty: clampQty((merged.get(k)?.qty || 0) + clampQty(r.qty)) });
   });
-  return [...merged].map(([id, qty]) => ({ id, qty }));
+  return [...merged.values()];
 };
 const load = () => {
   try { return sanitize(JSON.parse(localStorage.getItem(KEY))); } catch { return []; }
@@ -33,20 +38,24 @@ export function CartProvider({ children }) {
     return () => window.removeEventListener('storage', on);
   }, []);
 
-  const add = useCallback((product, qty = 1) => {
-    if (!isPurchasable(product)) return false;
-    setLines((cur) => {
-      const found = cur.find((l) => l.id === product.id);
-      return found ? cur.map((l) => (l.id === product.id ? { ...l, qty: clampQty(l.qty + qty) } : l)) : [...cur, { id: product.id, qty: clampQty(qty) }];
-    });
+  // A cart line = product + variant. Adding the same product/variant again increases its quantity; a different variant is a separate line.
+  const add = useCallback((product, variant, qty = 1) => {
+    if (!isPurchasable(variant, product)) return false;
+    const k = lineKey(product.id, variant.id);
+    setLines((cur) => (cur.some((l) => lineKey(l.id, l.variantId) === k)
+      ? cur.map((l) => (lineKey(l.id, l.variantId) === k ? { ...l, qty: clampQty(l.qty + qty) } : l))
+      : [...cur, { id: product.id, variantId: variant.id, qty: clampQty(qty) }]));
     return true;
   }, []);
-  const setQty = useCallback((id, qty) => setLines((cur) => cur.map((l) => (l.id === id ? { ...l, qty: clampQty(qty) } : l))), []);
-  const remove = useCallback((id) => setLines((cur) => cur.filter((l) => l.id !== id)), []);
+  const setQty = useCallback((key, qty) => setLines((cur) => cur.map((l) => (lineKey(l.id, l.variantId) === key ? { ...l, qty: clampQty(qty) } : l))), []);
+  const remove = useCallback((key) => setLines((cur) => cur.filter((l) => lineKey(l.id, l.variantId) !== key)), []);
   const clear = useCallback(() => setLines([]), []);
 
   const value = useMemo(() => {
-    const items = lines.map((l) => { const product = getProductById(l.id); return { product, qty: l.qty, lineTotal: product.price * l.qty }; });
+    const items = lines.map((l) => {
+      const product = getProductById(l.id), variant = getVariant(product, l.variantId);
+      return { key: lineKey(l.id, l.variantId), product, variant, qty: l.qty, unitPrice: variant.price, lineTotal: variant.price * l.qty };
+    });
     return {
       items, add, setQty, remove, clear, open, setOpen,
       count: items.reduce((s, i) => s + i.qty, 0),

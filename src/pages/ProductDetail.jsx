@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Minus, Plus, ShieldAlert } from 'lucide-react';
 import Seo from '../components/common/Seo.jsx';
@@ -7,8 +7,9 @@ import EmptyState from '../components/common/EmptyState.jsx';
 import AddToCartButton from '../components/products/AddToCartButton.jsx';
 import PriceTag from '../components/products/PriceTag.jsx';
 import ProductCard from '../components/products/ProductCard.jsx';
+import VariantSelector from '../components/products/VariantSelector.jsx';
 import { useCart } from '../context/CartContext.jsx';
-import { PRODUCTS, getProduct } from '../data/products.js';
+import { PRODUCTS, defaultVariant, getProduct, getVariant, getVariants } from '../data/products.js';
 import { MAX_QTY, asset, clampQty, isPurchasable } from '../utils/format.js';
 
 const Section = ({ title, open, children, icon }) => (
@@ -40,14 +41,22 @@ function Detail({ slug }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [idx, setIdx] = useState(0);
+  const [sp] = useSearchParams();
+  const [vid, setVid] = useState(() => { // ?variant=250g preselects a weight (used by cart links)
+    const p = getProduct(slug); if (!p) return null;
+    const q = getVariant(p, sp.get('variant'));
+    return (q && q.available !== false ? q : defaultVariant(p)).id;
+  });
 
   if (!product) {
     return (<><Seo title="Product not found" /><section className="sec"><div className="wrap narrow"><EmptyState title="Product not found" text="This product may have moved or no longer exists." to="/shop" /></div></section></>);
   }
   const t = product.theme;
-  const ok = isPurchasable(product);
+  const variants = getVariants(product);
+  const variant = getVariant(product, vid) || defaultVariant(product);
+  const ok = isPurchasable(variant, product);
   const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
-  const buyNow = () => { if (add(product, qty)) nav('/checkout'); };
+  const buyNow = () => { if (add(product, variant, qty)) nav('/checkout'); };
 
   return (
     <>
@@ -57,7 +66,7 @@ function Detail({ slug }) {
           <nav className="crumbs crumbs--dark" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/shop">Shop</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
           <div className="pd__grid">
             <motion.div className="pd__gallery" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <Viewer key={idx} src={asset(product.images[idx])} alt={`AMRITAVYA ${product.name} ${product.size}`} bg={t.bg} />
+              <Viewer key={idx} src={asset(product.images[idx])} alt={`AMRITAVYA ${product.name} ${variant.netWeight}`} bg={t.bg} />
               {product.images.length > 1 && (
                 <div className="thumbs" role="group" aria-label="Product images">
                   {product.images.map((im, i) => (
@@ -69,8 +78,12 @@ function Detail({ slug }) {
             <motion.div className="pd__info" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
               <p className="pc__cat">{product.category}</p>
               <h1>{product.name}</h1>
-              <p className="pd__size">{product.size}</p>
-              <div className="pd__price"><PriceTag product={product} /></div>
+              <p className="pd__size">Net weight: <strong>{variant.netWeight}</strong></p>
+              <div className="pd__price"><PriceTag product={product} variant={variant} /></div>
+              {variants.length > 1 && (
+                <div className="pd__vars"><span className="pd__vlabel">Choose net weight</span>
+                  <VariantSelector size="lg" variants={variants} value={variant.id} onChange={setVid} label="Net weight" product={product} /></div>
+              )}
               <p className="pd__desc">{product.description}</p>
               {product.highlights?.length > 0 && <ul className="tags" aria-label="Highlights printed on the pack">{product.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
 
@@ -83,7 +96,7 @@ function Detail({ slug }) {
                   <span aria-live="polite">{qty}</span>
                   <button type="button" onClick={() => setQty((q) => clampQty(q + 1))} disabled={!ok || qty >= MAX_QTY} aria-label="Increase quantity"><Plus size={16} /></button>
                 </div>
-                <AddToCartButton product={product} qty={qty} />
+                <AddToCartButton product={product} variant={variant} qty={qty} />
                 <button type="button" className="btn btn--gold" disabled={!ok} onClick={buyNow}>Buy Now</button>
               </div>
 

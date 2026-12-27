@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import CartDrawer from '../cart/CartDrawer.jsx';
+import OfferMarquee from './OfferMarquee.jsx';
 import '../../styles/shop.css';
 
 export default function Layout() {
@@ -14,6 +15,7 @@ export default function Layout() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <OfferMarquee />
       <Header />
       <CartDrawer />
       <motion.main id="main" key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
