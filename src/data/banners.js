@@ -7,5 +7,6 @@ export const BANNERS = [
   { id: 'multani-mitti', file: 'multani-mitti-banner.png', width: 1774, height: 887, alt: 'AMRITAVYA Pure Multani Mitti facial clay powder' },
   { id: 'rose-powder', file: 'rose-powder-banner.png', width: 1774, height: 887, alt: 'AMRITAVYA Rose Powder – for fresh and radiant skin' },
   { id: 'neem', file: 'neem-banner.png', width: 1774, height: 887, alt: 'AMRITAVYA Neem Leaf Powder – natural herbal care' },
-  { id: 'herbal-care', file: 'herbal-care-banner.png', width: 1774, height: 887, alt: 'Herbal Products – nature’s care for your skin' }
+  { id: 'herbal-care', file: 'herbal-care-banner.png', width: 1774, height: 887, alt: 'Herbal Products – nature’s care for your skin' },
+  { id: 'bhringraj-oil', file: 'Bhringraj-banner.png', width: 1774, height: 887, alt: 'Bhringraj-Oil – nature’s care for your skin' }
 ].map((b) => ({ ...b, src: base + b.file }));

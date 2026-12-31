@@ -26,7 +26,7 @@ export const PRODUCTS = [
   },
   {
     id: 2, slug: 'neem-leaf-powder', name: 'Neem Leaf Powder', category: 'Herbal Powders',
-    variants: [v('100g',149)],
+    variants: [v('100g', 149)],
     images: ['images/products/neem-leaf-powder.png', 'images/products/neem-leaf-powder-2.png'],
     description: 'AMRITAVYA Neem Leaf Powder – natural herbal care.',
     short: 'Natural herbal care neem leaf powder from AMRITAVYA.',
@@ -36,8 +36,8 @@ export const PRODUCTS = [
   },
   {
     id: 3, slug: 'pure-multani-mitti', name: 'Pure Multani Mitti', category: 'Facial Clay',
-    variants: [v('100g',99),v('200g',149)],
-    images: ['images/products/multani-mitti.jpeg', 'images/products/multani-mitti-2.jpeg'],
+    variants: [v('100g', 99), v('200g', 149)],
+    images: ['images/products/multani-mitti.png', 'images/products/multani-mitti-2.png'],
     description: 'AMRITAVYA Pure Multani Mitti – facial clay powder.',
     short: 'Pure facial clay powder for your skin-care routine.',
     highlights: ['100% Natural', 'Natural Glow', 'Oil Control', 'Deep Cleansing', 'Skin Care'],
@@ -53,7 +53,63 @@ export const PRODUCTS = [
     highlights: ['Natural Care', 'Pure & Refreshing', 'Skin Nourishment'],
     ingredients: ['Rose Water'], directions: [], caution: CAUTION, storage: STORAGE,
     theme: { bg: '#FDEBEF', accent: '#E58BA3', ink: '#5B1F31' }, featured: true, available: true
+  },
+  {
+    id: 5,
+    slug: 'bhringraj-herbal-hair-oil',
+    name: 'Bhringraj Herbal Hair Oil',
+    category: 'Hair Care',
+
+    variants: [v('100ml',149)],
+
+    images: [
+      'images/products/bhringraj.jpeg', 'images/products/bhringraj2.jpeg', 'images/products/bhringraj3.jpeg'
+    ],
+
+    description: 'AMRITAVYA Bhringraj Herbal Hair Oil – a herbal hair oil formulated with Bhringraj, Amla, Brahmi, Neem and nourishing natural oils.',
+
+    short: 'Herbal hair oil that nourishes hair, strengthens roots and promotes healthy-looking hair.',
+
+    highlights: [
+      '100% Herbal',
+      'Promotes Hair Growth',
+      'Reduces Hair Fall',
+      'Strengthens Hair Roots',
+      'Nourishes Hair',
+      'Adds Shine'
+    ],
+
+    ingredients: [
+      'Bhringraj Extract',
+      'Amla',
+      'Brahmi',
+      'Neem',
+      'Coconut Oil',
+      'Sesame Oil',
+      'Almond Oil',
+      'Essential Herbs & Natural Extracts'
+    ],
+
+    directions: [
+      'Apply a sufficient amount of oil to the scalp and hair.',
+      'Gently massage for 5–10 minutes.',
+      'Leave for at least 1 hour or overnight.',
+      'Wash with mild shampoo.'
+    ],
+
+    caution: CAUTION,
+    storage: STORAGE,
+
+    theme: {
+      bg: '#F3F5D8',
+      accent: '#D6B52C',
+      ink: '#174D19'
+    },
+
+    featured: true,
+    available: true
   }
+
 ];
 
 export const getProduct = (slug) => PRODUCTS.find((p) => p.slug === slug);
